@@ -1,3 +1,4 @@
+
 import pytest
 
 from algopack.benchmark import (
@@ -12,7 +13,7 @@ from algopack.sorting import bubble_sort
 def test_benchmark_sort():
     data = [5, 2, 8, 1, 3]
 
-    result = benchmark_sort(bubble_sort, data, repeats=3)
+    result = benchmark_sort(bubble_sort, data, repeats=5)
 
     assert isinstance(result, float)
     assert result >= 0
@@ -30,11 +31,11 @@ def test_benchmark_sort_invalid_function():
 
 def test_benchmark_sort_invalid_repeats():
     with pytest.raises(InvalidSizeError):
-        benchmark_sort(bubble_sort, [1, 2, 3], 0)
+        benchmark_sort(bubble_sort, [1, 2, 3], repeats=4)
 
 
 def test_run_benchmark():
-    results = run_benchmark([10], repeats=2)
+    results = run_benchmark([10], repeats=5)
 
     assert len(results) == 10
 
@@ -62,11 +63,11 @@ def test_run_benchmark_negative_size():
 
 def test_run_benchmark_invalid_repeats():
     with pytest.raises(InvalidSizeError):
-        run_benchmark([10], repeats=0)
+        run_benchmark([10], repeats=4)
 
 
 def test_save_results_csv(tmp_path):
-    results = run_benchmark([10], repeats=2)
+    results = run_benchmark([10], repeats=5)
     filename = tmp_path / 'reports' / 'benchmark.csv'
 
     save_results_csv(results, filename)

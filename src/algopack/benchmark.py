@@ -20,8 +20,13 @@ def benchmark_sort(sort_function, data: list[int], repeats: int = 5) -> float:
     if not callable(sort_function):
         raise InvalidInputError('Невозможно вызвать функцию')
 
-    if not isinstance(repeats, int) or isinstance(repeats, bool) or repeats <= 0:
+    if not isinstance(repeats, int) or isinstance(repeats, bool):
         raise InvalidSizeError('repeats должен быть положительным целым числом')
+
+    if repeats < 5:
+        raise InvalidSizeError(
+            'repeats должен быть не меньше 5'
+        )
 
     time_list = []
 
@@ -66,8 +71,10 @@ def run_benchmark(
     if not isinstance(repeats, int) or isinstance(repeats, bool):
         raise InvalidSizeError('repeats должен быть целым числом')
 
-    if repeats <= 0:
-        raise InvalidSizeError('repeats должен быть положительным числом')
+    if repeats < 5:
+        raise InvalidSizeError(
+            'repeats должен быть не меньше 5'
+        )
 
     results = []
 
